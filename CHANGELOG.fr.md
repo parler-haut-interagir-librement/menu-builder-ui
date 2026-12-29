@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=d15f6ebf61ccb06b59f15948c0e0f4020ca36e307531fe2ee0db493f93b876c2 -->
+<!-- phil-dev source-sha256=ed5c6f43521fc444ed36cc43ced0d91d47cc5edf0e7c48471b8cbf43200c271c -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `phil/menu-builder-ui` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-29
+
+**À la mise à niveau** : sur MySQL et MariaDB, exécutez la migration que le prochain `doctrine:migrations:diff` écrit,
+qui amène les clés à `utf8mb4_bin` et garde chaque ligne. Voir [Mise à niveau depuis
+0.1](doc/fr/storage.md#mise-à-niveau-depuis-01). Sur PostgreSQL, il n'y a rien à exécuter.
+
+### Sécurité
+
+- Sur MySQL et MariaDB, enregistrer le menu `main` ne remplace plus le menu `Main`, et ne le montre plus à sa place : la
+  colonne des noms ne fixait aucune collation, si bien qu'elle ignorait la casse. `BinaryKeysListener`, déclaré dans
+  `config/services.php`, lui donne `utf8mb4_bin`.
 
 ## 0.1.0-alpha - 2026-12-26
 
